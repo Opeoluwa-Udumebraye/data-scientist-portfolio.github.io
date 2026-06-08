@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roland Udumebraye — AI & Data Scientist</title>
+<meta name="description" content="Roland Udumebraye — building agentic AI and data products. Production work on Anthropic's Claude API, six years of enterprise analytics, and a quiet obsession with making AI useful for real teams.">
+<meta property="og:title" content="Roland Udumebraye — AI & Data Scientist">
+<meta property="og:description" content="Production agentic AI on Claude. Six years of enterprise analytics. Built for sales, ops and people who don't write code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1d1d1f;
+    --ink-soft:#3d3d40;
+    --slate:#6e6e73;
+    --line:#d2d2d7;
+    --line-soft:#f0f0f2;
+    --bg:#ffffff;
+    --bg-alt:#fbfbfd;
+    --bg-deep:#f5f5f7;
+    --bg-black:#000000;
+    --blue:#0071e3;
+    --blue-light:#2997ff;
+    --accent:#5e5ce6;
+    --maxw:1100px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Helvetica Neue',sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.5;
+    font-feature-settings:"ss01","cv11";
+  }
+  h1,h2,h3,h4{letter-spacing:-.025em;line-height:1.08;font-weight:700}
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.84em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.05)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:52px;max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .brand{font-weight:600;font-size:.9rem;letter-spacing:-.01em}
+  .brand .dot{display:inline-block;width:6px;height:6px;background:var(--ink);border-radius:50%;margin:0 8px 1px 0;vertical-align:middle}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{font-size:.82rem;color:var(--slate);font-weight:400;transition:color .2s}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{background:var(--ink);color:#fff !important;padding:7px 14px;border-radius:980px;font-size:.78rem !important;font-weight:500 !important;transition:transform .2s}
+  .nav-cta:hover{transform:scale(1.03)}
+
+  /* HERO */
+  .hero{
+    padding:110px 0 140px;text-align:center;
+    background:linear-gradient(180deg,#fff 0%,#fbfbfd 100%);
+    position:relative;overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;top:30%;left:50%;width:1200px;height:1200px;
+    transform:translate(-50%,-50%);
+    background:radial-gradient(circle,rgba(0,113,227,.08) 0%,rgba(94,92,230,.04) 35%,transparent 60%);
+    pointer-events:none;z-index:0;
+  }
+  .hero > *{position:relative;z-index:1}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(0,0,0,.04);border:1px solid rgba(0,0,0,.06);
+    padding:8px 16px;border-radius:980px;font-size:.78rem;font-weight:500;
+    color:var(--ink-soft);margin-bottom:30px;
+  }
+  .pill .dot-live{width:7px;height:7px;background:#30d158;border-radius:50%;box-shadow:0 0 0 0 rgba(48,209,88,.6);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(48,209,88,.5)}50%{box-shadow:0 0 0 8px rgba(48,209,88,0)}}
+  .hero h1{
+    font-size:clamp(2.6rem,7vw,5.2rem);font-weight:700;margin-bottom:24px;
+    background:linear-gradient(180deg,#1d1d1f 0%,#3d3d40 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--blue) 0%,var(--accent) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p.lede{
+    font-size:clamp(1.05rem,1.7vw,1.32rem);color:var(--slate);max-width:680px;
+    margin:0 auto 40px;font-weight:400;line-height:1.5;
+  }
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:980px;
+    font-weight:500;font-size:.95rem;transition:all .2s;border:1px solid transparent;
+  }
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover{background:#3d3d40;transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--ink);transform:translateY(-1px)}
+  .btn .arrow{transition:transform .25s}
+  .btn:hover .arrow{transform:translateX(3px)}
+
+  /* MARQUEE STATS */
+  .stats{padding:60px 0 80px;background:var(--bg)}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:36px 0}
+  .stat{padding:0 16px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat .num{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;color:var(--ink);letter-spacing:-.025em;line-height:1}
+  .stat .num span{background:linear-gradient(120deg,var(--blue),var(--accent));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .stat .cap{font-size:.78rem;color:var(--slate);margin-top:10px;font-weight:400;letter-spacing:.01em}
+
+  /* SECTIONS */
+  section.block{padding:110px 0}
+  section.alt{background:var(--bg-alt)}
+  .sec-head{text-align:center;max-width:780px;margin:0 auto 70px}
+  .sec-eyebrow{font-size:.82rem;font-weight:600;color:var(--blue);letter-spacing:.02em;margin-bottom:16px;text-transform:none}
+  .sec-head h2{font-size:clamp(2rem,4.2vw,3.2rem);font-weight:700;margin-bottom:18px;color:var(--ink);letter-spacing:-.025em}
+  .sec-head p.deck{font-size:clamp(1rem,1.4vw,1.15rem);color:var(--slate);font-weight:400;line-height:1.5}
+
+  /* CASE STUDIES */
+  .cases{display:flex;flex-direction:column;gap:24px}
+  .case{
+    background:#fff;border-radius:28px;overflow:hidden;
+    border:1px solid var(--line-soft);
+    transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;
+  }
+  .case:hover{transform:translateY(-4px);box-shadow:0 30px 60px -25px rgba(0,0,0,.18)}
+  .case.dark{background:linear-gradient(150deg,#0a0a0d 0%,#1a1a1f 100%);color:#fff;border-color:rgba(255,255,255,.06)}
+  .case.dark .case-meta{color:rgba(255,255,255,.55)}
+  .case.dark .case-body p{color:rgba(255,255,255,.7)}
+  .case.dark .chip{background:rgba(255,255,255,.07);color:rgba(255,255,255,.85);border-color:rgba(255,255,255,.1)}
+  .case-grid{display:grid;grid-template-columns:1.05fr .95fr;align-items:stretch;min-height:420px}
+  .case-body{padding:54px 50px}
+  .case-meta{font-size:.78rem;font-weight:600;color:var(--blue);letter-spacing:.02em;margin-bottom:16px;display:flex;align-items:center;gap:10px}
+  .case-meta .sep{width:24px;height:1px;background:currentColor;opacity:.4}
+  .case-body h3{font-size:clamp(1.6rem,2.4vw,2.1rem);margin-bottom:22px;font-weight:700;letter-spacing:-.022em;line-height:1.15}
+  .case-body p{font-size:1rem;color:var(--ink-soft);line-height:1.6;margin-bottom:14px}
+  .case-body p:last-of-type{margin-bottom:24px}
+  .case .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .chip{font-family:'JetBrains Mono',monospace;font-size:.74rem;background:#f5f5f7;color:#1d1d1f;padding:6px 11px;border-radius:7px;border:1px solid var(--line-soft);font-weight:400}
+
+  /* VISUAL SIDE OF CASE */
+  .case-visual{position:relative;background:#fafafc;overflow:hidden;display:grid;place-items:center;padding:30px}
+  .case.dark .case-visual{background:#06060a}
+
+  /* AI agent visual */
+  .ai-stage{
+    position:relative;width:100%;max-width:380px;aspect-ratio:1/1;
+    display:grid;place-items:center;
+  }
+  .ai-orb{
+    position:relative;width:170px;height:170px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#fff 0%,#a4c9ff 25%,#5e5ce6 60%,#3a36c4 100%);
+    box-shadow:0 30px 60px -20px rgba(94,92,230,.5),inset 0 -10px 30px rgba(0,0,0,.2);
+    animation:float 6s ease-in-out infinite;
+  }
+  .ai-orb::after{content:"";position:absolute;inset:-30px;border-radius:50%;border:1px solid rgba(94,92,230,.25);animation:ringExpand 4s ease-out infinite}
+  .ai-orb::before{content:"";position:absolute;inset:-60px;border-radius:50%;border:1px solid rgba(94,92,230,.12);animation:ringExpand 4s 1s ease-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes ringExpand{0%{transform:scale(.8);opacity:.7}100%{transform:scale(1.4);opacity:0}}
+  .ai-tags{position:absolute;inset:0;pointer-events:none}
+  .ai-tag{
+    position:absolute;font-family:'JetBrains Mono',monospace;font-size:.7rem;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    color:rgba(255,255,255,.85);padding:5px 9px;border-radius:6px;backdrop-filter:blur(8px);
+  }
+  .ai-tag.t1{top:8%;left:5%}
+  .ai-tag.t2{top:18%;right:0}
+  .ai-tag.t3{bottom:18%;left:0}
+  .ai-tag.t4{bottom:5%;right:5%}
+
+  /* Bars visual for Parker case */
+  .bars-stage{display:flex;align-items:flex-end;gap:10px;height:240px;width:88%;max-width:360px;padding:24px;background:#fff;border-radius:18px;border:1px solid var(--line-soft);box-shadow:0 8px 30px -10px rgba(0,0,0,.06)}
+  .bars-stage .b{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--blue),#76c0ff);opacity:.9}
+  .bars-stage .b:nth-child(odd){background:linear-gradient(180deg,var(--accent),#a4a2f5)}
+  .bars-cap{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--slate)}
+
+  /* Scatter for ML case */
+  .ml-stage{position:relative;width:88%;max-width:380px;aspect-ratio:1.1/1;background:#fff;border-radius:18px;border:1px solid var(--line-soft);box-shadow:0 8px 30px -10px rgba(0,0,0,.06);padding:20px;overflow:hidden}
+  .ml-stage svg{width:100%;height:100%}
+
+  /* AI CRAFT (educational) */
+  .craft{background:#000;color:#fff;border-radius:32px;padding:80px 60px;position:relative;overflow:hidden}
+  .craft::before{content:"";position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(94,92,230,.25) 0%,transparent 60%);border-radius:50%;pointer-events:none}
+  .craft h3{font-size:clamp(1.8rem,3vw,2.6rem);font-weight:700;margin-bottom:18px;letter-spacing:-.022em;max-width:680px;position:relative}
+  .craft .deck{color:rgba(255,255,255,.65);max-width:620px;font-size:1.08rem;line-height:1.55;position:relative;margin-bottom:46px}
+  .craft-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;position:relative}
+  .craft-card{padding:28px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;transition:background .25s}
+  .craft-card:hover{background:rgba(255,255,255,.07)}
+  .craft-card .ico{font-family:'JetBrains Mono',monospace;font-size:.78rem;color:var(--blue-light);margin-bottom:14px}
+  .craft-card h4{font-size:1.15rem;margin-bottom:10px;font-weight:600;color:#fff}
+  .craft-card p{font-size:.94rem;color:rgba(255,255,255,.6);line-height:1.55}
+
+  /* CAPABILITIES */
+  .caps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .cap{background:#fff;border:1px solid var(--line-soft);border-radius:22px;padding:32px}
+  .cap h3{font-size:1.1rem;margin-bottom:14px;font-weight:600;display:flex;align-items:center;gap:10px}
+  .cap h3 .dot{width:8px;height:8px;background:var(--blue);border-radius:50%}
+  .cap-chips{display:flex;flex-wrap:wrap;gap:8px}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .about-grid p{font-size:1.12rem;color:var(--ink-soft);line-height:1.65;margin-bottom:18px}
+  .about-credentials{background:#fff;border-radius:24px;padding:34px;border:1px solid var(--line-soft)}
+  .cred{padding:18px 0;border-bottom:1px solid var(--line-soft)}
+  .cred:last-child{border-bottom:0}
+  .cred .h{font-size:.95rem;font-weight:600;margin-bottom:3px}
+  .cred .s{font-size:.85rem;color:var(--slate)}
+
+  /* CONTACT */
+  .contact{
+    background:linear-gradient(180deg,#fbfbfd 0%,#fff 100%);
+    padding:140px 0;text-align:center;
+  }
+  .contact h2{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;margin-bottom:24px;letter-spacing:-.025em;
+    background:linear-gradient(180deg,#1d1d1f 0%,#3d3d40 100%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  }
+  .contact p.lede{font-size:1.2rem;color:var(--slate);max-width:540px;margin:0 auto 40px}
+  .contact-row{display:flex;gap:30px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .contact-row a{font-size:.95rem;color:var(--slate);font-weight:400;transition:color .2s}
+  .contact-row a:hover{color:var(--ink)}
+  .contact-row a strong{color:var(--ink);font-weight:500}
+
+  /* FOOTER */
+  footer.foot{padding:32px 0;text-align:center;font-size:.78rem;color:var(--slate);background:var(--bg-deep);border-top:1px solid var(--line-soft)}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* RESPONSIVE */
+  @media(max-width:880px){
+    .case-grid{grid-template-columns:1fr;min-height:auto}
+    .case-body{padding:36px 30px}
+    .case-visual{min-height:240px;padding:20px}
+    .stats-grid{grid-template-columns:1fr 1fr;gap:24px 0}
+    .stat:nth-child(2){border-right:0}
+    .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line);padding-bottom:24px}
+    .stat:nth-child(3),.stat:nth-child(4){padding-top:24px}
+    .craft{padding:60px 32px}
+    .craft-grid{grid-template-columns:1fr}
+    .caps-grid{grid-template-columns:1fr}
+    .about-grid{grid-template-columns:1fr;gap:30px}
+    .nav-links a:not(.nav-cta){display:none}
+    section.block{padding:80px 0}
+  }
+  @media(max-width:560px){
+    .wrap{padding:0 20px}
+    .hero{padding:80px 0 100px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span>Roland Udumebraye</div>
+    <nav class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#craft">AI Craft</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#about">About</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="pill reveal">
+      <span class="dot-live"></span>
+      Currently building agentic AI on Anthropic's Claude
+    </div>
+    <h1 class="reveal">
+      Building <em>AI that works</em><br>for real teams.
+    </h1>
+    <p class="lede reveal">
+      I'm a data and AI practitioner with six years across analytics, machine learning and production agentic AI. I help businesses turn data and language models into tools that actually change how people work.
+    </p>
+    <div class="cta-row reveal">
+      <a class="btn btn-primary" href="#work">See my work <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap">
+    <div class="stats-grid reveal">
+      <div class="stat"><div class="num">6<span>+</span></div><div class="cap">Years in analytics &amp; AI</div></div>
+      <div class="stat"><div class="num"><span>$</span>M+</div><div class="cap">Commercial finding surfaced</div></div>
+      <div class="stat"><div class="num">200<span>+</span></div><div class="cap">Global sites unified</div></div>
+      <div class="stat"><div class="num">1<span>×</span></div><div class="cap">Production agentic AI shipped</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Selected work</div>
+      <h2>Three projects that shaped how I think.</h2>
+      <p class="deck">Production AI, enterprise analytics and applied machine learning — chosen because each one taught me something I now bring to the next problem.</p>
+    </div>
+
+    <div class="cases">
+
+      <!-- CASE 1 — NestMate AI -->
+      <div class="case dark reveal">
+        <div class="case-grid">
+          <div class="case-body">
+            <div class="case-meta">CASE 01 <span class="sep"></span> Production agentic AI</div>
+            <h3>An agentic AI engine that turns disputes into evidence-backed reports.</h3>
+            <p>For NestMate — a consumer venture I founded — I designed and shipped an agentic AI system on Anthropic's Claude API that analyses flatmate disputes and produces structured, citation-rich resolution reports. Tool calls, prompt design, orchestration and evaluation, end to end.</p>
+            <p>It was the project that crystallised how I think about LLM systems: prompts as interfaces, retrieval as memory, evaluation as the actual hard part.</p>
+            <div class="chips">
+              <span class="chip">Claude API</span>
+              <span class="chip">Python</span>
+              <span class="chip">Prompt engineering</span>
+              <span class="chip">Tool use</span>
+              <span class="chip">RAG concepts</span>
+              <span class="chip">Next.js / TS</span>
+            </div>
+          </div>
+          <div class="case-visual">
+            <div class="ai-stage">
+              <div class="ai-orb"></div>
+              <div class="ai-tags">
+                <span class="ai-tag t1">model: claude</span>
+                <span class="ai-tag t2">tools: 4</span>
+                <span class="ai-tag t3">citations: ✓</span>
+                <span class="ai-tag t4">eval suite</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CASE 2 — Parker -->
+      <div class="case reveal">
+        <div class="case-grid">
+          <div class="case-body">
+            <div class="case-meta">CASE 02 <span class="sep"></span> Enterprise analytics at scale</div>
+            <h3>A multi-million-dollar finding hiding across 63,000 records.</h3>
+            <p>At Parker Hannifin I joined licence, usage and people data in SQL and Python, modelled true utilisation per subscription, and surfaced a multi-million-dollar overspend that became the evidence base for supplier renegotiations.</p>
+            <p>It taught me that the value isn't the model — it's the question. The right join across the right sources, framed for the right audience, is what moves money.</p>
+            <div class="chips">
+              <span class="chip">SQL</span>
+              <span class="chip">Python</span>
+              <span class="chip">Azure Data Lake</span>
+              <span class="chip">Power BI</span>
+              <span class="chip">Commercial data</span>
+            </div>
+          </div>
+          <div class="case-visual" style="position:relative">
+            <div class="bars-stage">
+              <span class="b" style="height:38%"></span>
+              <span class="b" style="height:62%"></span>
+              <span class="b" style="height:48%"></span>
+              <span class="b" style="height:88%"></span>
+              <span class="b" style="height:55%"></span>
+              <span class="b" style="height:94%"></span>
+              <span class="b" style="height:70%"></span>
+              <span class="b" style="height:82%"></span>
+              <span class="b" style="height:46%"></span>
+            </div>
+            <div class="bars-cap">// illustrative — spend &amp; utilisation</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CASE 3 — Brandsmiths ML -->
+      <div class="case reveal">
+        <div class="case-grid">
+          <div class="case-body">
+            <div class="case-meta">CASE 03 <span class="sep"></span> Applied machine learning</div>
+            <h3>Predictive models that turn data into early warning.</h3>
+            <p>In a consulting setting I trained classical ML models — regression, clustering and decision-tree techniques — on 2,000+ records in Python and SQL, identifying and mitigating risk exposure for clients before it materialised.</p>
+            <p>The pattern I carry forward: a small, well-shaped dataset and a well-chosen model often beats a bigger pipeline with a fuzzier question.</p>
+            <div class="chips">
+              <span class="chip">scikit-learn-style ML</span>
+              <span class="chip">Regression</span>
+              <span class="chip">Clustering</span>
+              <span class="chip">Decision trees</span>
+              <span class="chip">Python</span>
+              <span class="chip">SQL</span>
+            </div>
+          </div>
+          <div class="case-visual">
+            <div class="ml-stage">
+              <svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg">
+                <!-- axes -->
+                <line x1="30" y1="210" x2="280" y2="210" stroke="#d2d2d7" stroke-width="1"/>
+                <line x1="30" y1="20" x2="30" y2="210" stroke="#d2d2d7" stroke-width="1"/>
+                <!-- decision boundary curve -->
+                <path d="M30,160 Q120,140 180,90 T280,40" stroke="#5e5ce6" stroke-width="2" fill="none" stroke-dasharray="4 4" opacity=".55"/>
+                <!-- cluster A (blue) -->
+                <g fill="#0071e3" opacity=".85">
+                  <circle cx="70" cy="180" r="5"/><circle cx="90" cy="170" r="5"/><circle cx="55" cy="195" r="5"/>
+                  <circle cx="105" cy="185" r="5"/><circle cx="80" cy="160" r="5"/><circle cx="120" cy="175" r="5"/>
+                  <circle cx="65" cy="160" r="5"/><circle cx="95" cy="195" r="5"/>
+                </g>
+                <!-- cluster B (purple) -->
+                <g fill="#5e5ce6" opacity=".85">
+                  <circle cx="170" cy="100" r="5"/><circle cx="200" cy="85" r="5"/><circle cx="220" cy="70" r="5"/>
+                  <circle cx="190" cy="115" r="5"/><circle cx="245" cy="55" r="5"/><circle cx="180" cy="80" r="5"/>
+                  <circle cx="215" cy="100" r="5"/><circle cx="240" cy="80" r="5"/>
+                </g>
+                <text x="155" y="232" font-family="JetBrains Mono" font-size="9" fill="#6e6e73" text-anchor="middle">feature_x →</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AI CRAFT -->
+<section class="block alt" id="craft">
+  <div class="wrap">
+    <div class="craft reveal">
+      <h3>What I think the craft of working with LLMs is actually about.</h3>
+      <p class="deck">A short field note. These are the lessons I keep coming back to when I'm building agentic systems for real use.</p>
+      <div class="craft-grid">
+        <div class="craft-card">
+          <div class="ico">// 01</div>
+          <h4>Prompts are interfaces.</h4>
+          <p>A prompt is the API your model exposes to your user — and to itself. Write it like product copy, version it like code, and review it like a contract.</p>
+        </div>
+        <div class="craft-card">
+          <div class="ico">// 02</div>
+          <h4>Tools beat clever prompting.</h4>
+          <p>Most agent failures come from asking the model to do something a deterministic tool could do better. Give it the right tools, let it orchestrate.</p>
+        </div>
+        <div class="craft-card">
+          <div class="ico">// 03</div>
+          <h4>Evaluation is the product.</h4>
+          <p>The hard part isn't getting an LLM to answer — it's knowing when it's wrong. Build the eval suite before you scale the system.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section class="block" id="capabilities">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Capabilities</div>
+      <h2>What I work in, day to day.</h2>
+      <p class="deck">Grouped the way a hiring manager actually reads them — modern AI on top, classic ML and data engineering underneath.</p>
+    </div>
+    <div class="caps-grid">
+      <div class="cap reveal">
+        <h3><span class="dot"></span>AI &amp; LLM</h3>
+        <div class="cap-chips">
+          <span class="chip">Anthropic Claude API</span>
+          <span class="chip">Claude Code</span>
+          <span class="chip">Prompt engineering</span>
+          <span class="chip">Agentic systems</span>
+          <span class="chip">Tool use</span>
+          <span class="chip">RAG concepts</span>
+          <span class="chip">Vector stores</span>
+        </div>
+      </div>
+      <div class="cap reveal">
+        <h3><span class="dot"></span>Machine Learning</h3>
+        <div class="cap-chips">
+          <span class="chip">Regression</span>
+          <span class="chip">Clustering</span>
+          <span class="chip">Decision trees</span>
+          <span class="chip">Propensity modelling</span>
+          <span class="chip">Recommendation</span>
+          <span class="chip">Feature engineering</span>
+        </div>
+      </div>
+      <div class="cap reveal">
+        <h3><span class="dot"></span>Data &amp; Engineering</h3>
+        <div class="cap-chips">
+          <span class="chip">Python</span>
+          <span class="chip">Advanced SQL</span>
+          <span class="chip">Azure Data Lake</span>
+          <span class="chip">Data Factory</span>
+          <span class="chip">ETL</span>
+          <span class="chip">Power BI</span>
+          <span class="chip">Postgres / Supabase</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="block alt" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="sec-eyebrow" style="text-align:left;margin-bottom:14px">About</div>
+        <h2 style="font-size:clamp(1.9rem,3.6vw,2.6rem);margin-bottom:24px">An analyst who thinks like a builder.</h2>
+        <p>I spent the early part of my career inside a global enterprise — analysing commercial and operational data at Parker Hannifin, surfacing a multi-million-dollar finding, architecting an Azure data platform across 200+ sites.</p>
+        <p>Then I founded a venture to teach myself the modern AI stack from the ground up — production work on Anthropic's Claude API, an agentic engine in users' hands, the lived experience of building with LLMs at the edge of what they can do.</p>
+        <p>What I'm best at sits at the intersection: enterprise analytical rigour, founder-grade ownership, and an obsession with making AI useful for people who don't write code.</p>
+      </div>
+      <div class="about-credentials reveal">
+        <div class="cred">
+          <div class="h">MSc Cyber Security — Distinction</div>
+          <div class="s">University of Hertfordshire</div>
+        </div>
+        <div class="cred">
+          <div class="h">BSc Computer Science (Information Systems)</div>
+          <div class="s">Babcock University · AI &amp; Machine Learning</div>
+        </div>
+        <div class="cred">
+          <div class="h">Microsoft Certified: Azure Developer Associate</div>
+          <div class="s">Cloud development &amp; data services</div>
+        </div>
+        <div class="cred">
+          <div class="h">Microsoft Certified: Power BI Data Analyst</div>
+          <div class="s">Analytics &amp; data modelling</div>
+        </div>
+        <div class="cred">
+          <div class="h">CompTIA A+</div>
+          <div class="s">Foundational IT &amp; systems</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Let's build something useful.</h2>
+      <p class="lede">If you're working on AI that real people will rely on, I'd love to talk.</p>
+      <a class="btn btn-primary" href="mailto:trevor_ronald@yahoo.com">Email me <span class="arrow">→</span></a>
+      <div class="contact-row" style="margin-top:36px">
+        <a href="mailto:trevor_ronald@yahoo.com"><strong>Email</strong> · trevor_ronald@yahoo.com</a>
+        <a href="tel:+447438065367"><strong>Phone</strong> · +44 7438 065367</a>
+        <a href="https://www.linkedin.com/in/opeoluwa-udumebraye" target="_blank" rel="noopener"><strong>LinkedIn</strong> · /in/opeoluwa-udumebraye</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">© 2026 Roland O. Udumebraye · Designed with restraint, built with care.</div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.10,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{
+    el.style.transitionDelay = (Math.min(i,8)*40)+'ms';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
